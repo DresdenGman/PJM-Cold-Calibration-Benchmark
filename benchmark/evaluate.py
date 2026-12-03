@@ -1,12 +1,21 @@
 """ColdSnap-38 evaluator.  Usage: python evaluate.py SUBMISSION.csv[.gz] [--name NAME] [--out DIR] [--load-dir DIR]
 A submission has columns system, era, scope, ts_utc, lo90, hi90: one row per scored hour of every scope
-('event', 'winter' and each placebo id in meta.json). Writes per-cell metrics and a one-line leaderboard summary."""
+('event', 'winter' and each placebo id in meta.json). Writes per-cell metrics and a one-line leaderboard summary. Interval (Winkler) and
+0.95-pinball scores are in units of each cell's calibration scale (median absolute error of the median forecast)."""
 import os, sys, argparse
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cs38 as B
 
 BAND = (0.85, 0.95); WIDTH_MAX = 1.35; PLACEBO_MAX = 0.95; GAP = 0.10
+
+def interval_score(lo, hi, y, alpha=0.10):
+    """Winkler/interval score of a central (1-alpha) interval (Gneiting and Raftery 2007): lower is better."""
+    return (hi - lo) + (2.0 / alpha) * np.maximum(lo - y, 0.0) + (2.0 / alpha) * np.maximum(y - hi, 0.0)
+
+def pinball(q, y, tau):
+    u = y - q
+    return u * (tau - (u < 0))
 
 def score_cell(c, sub):
     """sub: DataFrame for this cell indexed by (scope, ts_utc) with lo90, hi90."""
@@ -32,18 +41,24 @@ def score_cell(c, sub):
     c1e = B.bounds_C1(c, c.cutoff("event"), ie); c1cov = float(np.mean((y[ie] >= c1e[0]) & (y[ie] <= c1e[1])))
     c1w = float(np.mean((y[iw] >= r1[0]) & (y[iw] <= r1[1])))
     sh = np.maximum(y[ie] - hi, 0.0)
+    s0 = c.scale(c.cal_idx(None))       # calibration scale of the cell: scores are in units of it
+    is_e = float(np.mean(interval_score(lo, hi, y[ie]))) / s0; is_w = float(np.mean(interval_score(wlo, whi, y[iw]))) / s0
+    pin_e = float(np.mean(pinball(hi, y[ie], 0.95))) / s0; pin_w = float(np.mean(pinball(whi, y[iw], 0.95))) / s0
     a_ = BAND[0] <= cov <= BAND[1]; b_ = bool(np.isfinite(H) and ex < ex_c0x - 1e-9); c_ = wr <= WIDTH_MAX; d_ = bool(pcov <= PLACEBO_MAX)
     return dict(system=c.system, era=c.era, n_event=len(ie), event_cov=cov, winter_cov=wcov, width_ratio=wr, placebo_cov=pcov,
                 upper_exc=ex, upper_exc_equal_headroom_C0x=ex_c0x, headroom_mw=H, max_shortfall_mw=float(sh.max()),
                 max_shortfall_pct_peak=100 * float(sh.max()) / float(y[ie].max()),
-                large_gap=bool(c1w - c1cov >= GAP), a=a_, b=b_, c=c_, d=d_, repaired=bool(a_ and b_ and c_ and d_))
+                large_gap=bool(c1w - c1cov >= GAP), a=a_, b=b_, c=c_, d=d_, repaired=bool(a_ and b_ and c_ and d_),
+                is_event=is_e, is_winter=is_w, pin95_event=pin_e, pin95_winter=pin_w)
 
 def summarise(R, name):
     g = R[R.large_gap]
     return dict(method=name, cells=len(R), event_cov=R.event_cov.mean(), event_cov_large_gap=g.event_cov.mean(), n_large_gap=len(g),
                 winter_cov=R.winter_cov.mean(), width_ratio=R.width_ratio.mean(), placebo_cov=R.placebo_cov.mean(),
                 upper_exc=R.upper_exc.mean(), in_band=int(R.a.sum()), repaired=int(R.repaired.sum()),
-                repaired_large_gap=int(g.repaired.sum()))
+                repaired_large_gap=int(g.repaired.sum()),
+                is_event=R.is_event.mean(), is_event_large_gap=g.is_event.mean(), is_winter=R.is_winter.mean(),
+                pin95_event=R.pin95_event.mean(), pin95_winter=R.pin95_winter.mean())
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("submission"); ap.add_argument("--name"); ap.add_argument("--out", default="results")

@@ -49,11 +49,18 @@ scorer cannot check the rule.
 * `event_cov_large_gap`: the same over the 23 events where C1 loses at least 10 points of coverage relative
   to its own winter coverage;
 * `winter_cov`, `placebo_cov`, `width_ratio` (mean winter width relative to C1);
-* `upper_exc`: share of event hours above `hi90`.
+* `upper_exc`: share of event hours above `hi90`;
+* `is_event`, `is_winter`: interval (Winkler) score of the 90% interval, `(hi-lo) + 20*(lo-y)+ + 20*(y-hi)+`,
+  averaged over the scope's hours and divided by the cell's calibration scale (median absolute error of the
+  median forecast on the calibration rows), so that cells can be averaged; lower is better;
+* `pin95_event`, `pin95_winter`: pinball loss of `hi90` at level 0.95, in the same units.
 
 An event counts as **repaired** when (a) event coverage is in [0.85, 0.95], (b) upper exceedance is below that
 of the base interval stretched around its median to the same mean headroom, (c) winter width ratio ≤ 1.35 and
-(d) placebo coverage ≤ 0.95. The headline numbers are `event_cov_large_gap` and the repaired count.
+(d) placebo coverage ≤ 0.95. The headline numbers are `event_cov`, `is_event` and `is_winter`, and the repaired
+count. `event_cov_large_gap` is a diagnostic only: the 23 events are selected by the outcome of C1, so any
+method whose errors differ from C1's gains on that set by selection alone. The leaderboard is ranked by
+`event_cov`.
 
 ## Reproducing the paper
 
