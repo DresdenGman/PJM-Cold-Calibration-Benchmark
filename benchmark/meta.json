@@ -1,0 +1,1165 @@
+{
+ "name": "ColdSnap-38",
+ "version": "1.0",
+ "quantile_levels": [
+  0.01,
+  0.025,
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9,
+  0.95,
+  0.975,
+  0.99
+ ],
+ "nominal": 0.9,
+ "timezone_local": "America/New_York",
+ "cells": [
+  {
+   "system": "pjm",
+   "era": 2014,
+   "event": {
+    "name": "event_2014_vortex",
+    "start_local": "2014-01-06 00:00",
+    "end_local": "2014-01-09 00:00"
+   },
+   "cold_threshold_c": -8.087666666666665,
+   "placebo_windows": [
+    {
+     "id": "2014_P1",
+     "start_local": "2014-01-10 00:00",
+     "end_local": "2014-01-13 00:00"
+    },
+    {
+     "id": "2014_P2",
+     "start_local": "2014-12-09 00:00",
+     "end_local": "2014-12-12 00:00"
+    },
+    {
+     "id": "2014_P3",
+     "start_local": "2014-12-28 00:00",
+     "end_local": "2014-12-31 00:00"
+    }
+   ],
+   "rows": 36480,
+   "load_withheld_rows": 36480,
+   "load_withheld_reason": "PJM metered load before EIA-930 (2015-07); rebuild with tools/rebuild_pjm2014.py"
+  },
+  {
+   "system": "pjm",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_snap",
+    "start_local": "2017-12-28 00:00",
+    "end_local": "2018-01-08 00:00"
+   },
+   "cold_threshold_c": -7.720222222222222,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-12 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2017-12-12 00:00",
+     "end_local": "2017-12-23 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-17 00:00",
+     "end_local": "2018-02-28 00:00"
+    }
+   ],
+   "rows": 23376,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "pjm",
+   "era": 2019,
+   "event": {
+    "name": "event_2019_a6",
+    "start_local": "2019-01-29 00:00",
+    "end_local": "2019-02-02 00:00"
+   },
+   "cold_threshold_c": -9.377222222222223,
+   "placebo_windows": [
+    {
+     "id": "2019_P1",
+     "start_local": "2018-12-01 00:00",
+     "end_local": "2018-12-05 00:00"
+    },
+    {
+     "id": "2019_P2",
+     "start_local": "2019-01-04 00:00",
+     "end_local": "2019-01-08 00:00"
+    },
+    {
+     "id": "2019_P3",
+     "start_local": "2019-02-24 00:00",
+     "end_local": "2019-02-28 00:00"
+    }
+   ],
+   "rows": 32136,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "pjm",
+   "era": 2022,
+   "event": {
+    "name": "event_2022_elliott",
+    "start_local": "2022-12-23 00:00",
+    "end_local": "2022-12-27 00:00"
+   },
+   "cold_threshold_c": -8.993333333333336,
+   "placebo_windows": [
+    {
+     "id": "2022_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-05 00:00"
+    },
+    {
+     "id": "2022_P2",
+     "start_local": "2023-01-13 00:00",
+     "end_local": "2023-01-17 00:00"
+    },
+    {
+     "id": "2022_P3",
+     "start_local": "2023-02-24 00:00",
+     "end_local": "2023-02-28 00:00"
+    }
+   ],
+   "rows": 67200,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "pjm",
+   "era": 2024,
+   "event": {
+    "name": "event_2024_a6",
+    "start_local": "2024-01-14 00:00",
+    "end_local": "2024-01-18 00:00"
+   },
+   "cold_threshold_c": -8.868388888888889,
+   "placebo_windows": [
+    {
+     "id": "2024_P1",
+     "start_local": "2023-12-01 00:00",
+     "end_local": "2023-12-05 00:00"
+    },
+    {
+     "id": "2024_P2",
+     "start_local": "2024-01-08 00:00",
+     "end_local": "2024-01-12 00:00"
+    },
+    {
+     "id": "2024_P3",
+     "start_local": "2024-02-25 00:00",
+     "end_local": "2024-02-29 00:00"
+    }
+   ],
+   "rows": 75984,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "pjm",
+   "era": 2025,
+   "event": {
+    "name": "event_2025_a6",
+    "start_local": "2025-01-19 00:00",
+    "end_local": "2025-01-26 00:00"
+   },
+   "cold_threshold_c": -8.772888888888888,
+   "placebo_windows": [
+    {
+     "id": "2025_P1",
+     "start_local": "2024-12-24 00:00",
+     "end_local": "2024-12-31 00:00"
+    },
+    {
+     "id": "2025_P2",
+     "start_local": "2024-12-26 00:00",
+     "end_local": "2025-01-02 00:00"
+    },
+    {
+     "id": "2025_P3",
+     "start_local": "2024-12-28 00:00",
+     "end_local": "2025-01-04 00:00"
+    }
+   ],
+   "rows": 84744,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "pjm",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_a6",
+    "start_local": "2026-01-23 00:00",
+    "end_local": "2026-02-01 00:00"
+   },
+   "cold_threshold_c": -8.846166666666667,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-17 00:00",
+     "end_local": "2025-12-26 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-08 00:00",
+     "end_local": "2026-01-17 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-19 00:00",
+     "end_local": "2026-02-28 00:00"
+    }
+   ],
+   "rows": 93504,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_snap",
+    "start_local": "2017-12-28 00:00",
+    "end_local": "2018-01-08 00:00"
+   },
+   "cold_threshold_c": -9.466333333333333,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-12 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2017-12-12 00:00",
+     "end_local": "2017-12-23 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-17 00:00",
+     "end_local": "2018-02-28 00:00"
+    }
+   ],
+   "rows": 23375,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2019,
+   "event": {
+    "name": "event_2019_vortex",
+    "start_local": "2019-01-29 00:00",
+    "end_local": "2019-02-01 00:00"
+   },
+   "cold_threshold_c": -11.825333333333331,
+   "placebo_windows": [
+    {
+     "id": "2019_P1",
+     "start_local": "2018-12-01 00:00",
+     "end_local": "2018-12-04 00:00"
+    },
+    {
+     "id": "2019_P2",
+     "start_local": "2019-01-01 00:00",
+     "end_local": "2019-01-04 00:00"
+    },
+    {
+     "id": "2019_P3",
+     "start_local": "2019-02-22 00:00",
+     "end_local": "2019-02-25 00:00"
+    }
+   ],
+   "rows": 32135,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2022,
+   "event": {
+    "name": "event_2022_elliott",
+    "start_local": "2022-12-23 00:00",
+    "end_local": "2022-12-27 00:00"
+   },
+   "cold_threshold_c": -12.186888888888891,
+   "placebo_windows": [
+    {
+     "id": "2022_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-05 00:00"
+    },
+    {
+     "id": "2022_P2",
+     "start_local": "2023-01-11 00:00",
+     "end_local": "2023-01-15 00:00"
+    },
+    {
+     "id": "2022_P3",
+     "start_local": "2023-02-20 00:00",
+     "end_local": "2023-02-24 00:00"
+    }
+   ],
+   "rows": 67199,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2024,
+   "event": {
+    "name": "event_2024_a6",
+    "start_local": "2024-01-13 00:00",
+    "end_local": "2024-01-18 00:00"
+   },
+   "cold_threshold_c": -12.009222222222222,
+   "placebo_windows": [
+    {
+     "id": "2024_P1",
+     "start_local": "2023-12-01 00:00",
+     "end_local": "2023-12-06 00:00"
+    },
+    {
+     "id": "2024_P2",
+     "start_local": "2024-01-06 00:00",
+     "end_local": "2024-01-11 00:00"
+    },
+    {
+     "id": "2024_P3",
+     "start_local": "2024-02-24 00:00",
+     "end_local": "2024-02-29 00:00"
+    }
+   ],
+   "rows": 75983,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2025,
+   "event": {
+    "name": "event_2025_a6",
+    "start_local": "2025-01-18 00:00",
+    "end_local": "2025-01-23 00:00"
+   },
+   "cold_threshold_c": -11.920333333333334,
+   "placebo_windows": [
+    {
+     "id": "2025_P1",
+     "start_local": "2024-12-14 00:00",
+     "end_local": "2024-12-19 00:00"
+    },
+    {
+     "id": "2025_P2",
+     "start_local": "2024-12-30 00:00",
+     "end_local": "2025-01-04 00:00"
+    },
+    {
+     "id": "2025_P3",
+     "start_local": "2025-02-23 00:00",
+     "end_local": "2025-02-28 00:00"
+    }
+   ],
+   "rows": 84743,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "miso",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_a6",
+    "start_local": "2026-01-23 00:00",
+    "end_local": "2026-01-26 00:00"
+   },
+   "cold_threshold_c": -11.977555555555556,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-01 00:00",
+     "end_local": "2025-12-04 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-08 00:00",
+     "end_local": "2026-01-11 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-25 00:00",
+     "end_local": "2026-02-28 00:00"
+    }
+   ],
+   "rows": 93503,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_ercot",
+    "start_local": "2018-01-16 00:00",
+    "end_local": "2018-01-19 00:00"
+   },
+   "cold_threshold_c": 5.504444444444444,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-04 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2018-01-31 00:00",
+     "end_local": "2018-02-03 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-26 00:00",
+     "end_local": "2018-03-01 00:00"
+    }
+   ],
+   "rows": 23376,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2021,
+   "event": {
+    "name": "event_2021_ercot",
+    "start_local": "2021-02-11 00:00",
+    "end_local": "2021-02-20 00:00"
+   },
+   "cold_threshold_c": 4.023333333333334,
+   "placebo_windows": [
+    {
+     "id": "2021_P1",
+     "start_local": "2021-01-17 00:00",
+     "end_local": "2021-01-26 00:00"
+    },
+    {
+     "id": "2021_P2",
+     "start_local": "2021-01-30 00:00",
+     "end_local": "2021-02-08 00:00"
+    },
+    {
+     "id": "2021_P3",
+     "start_local": "2021-02-02 00:00",
+     "end_local": "2021-02-11 00:00"
+    }
+   ],
+   "rows": 49680,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2022,
+   "event": {
+    "name": "event_2022_ercot",
+    "start_local": "2022-02-03 00:00",
+    "end_local": "2022-02-06 00:00"
+   },
+   "cold_threshold_c": 3.6988888888888884,
+   "placebo_windows": [
+    {
+     "id": "2022_P1",
+     "start_local": "2021-12-01 00:00",
+     "end_local": "2021-12-04 00:00"
+    },
+    {
+     "id": "2022_P2",
+     "start_local": "2021-12-23 00:00",
+     "end_local": "2021-12-26 00:00"
+    },
+    {
+     "id": "2022_P3",
+     "start_local": "2022-02-20 00:00",
+     "end_local": "2022-02-23 00:00"
+    }
+   ],
+   "rows": 58440,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2023,
+   "event": {
+    "name": "event_2023_ercot",
+    "start_local": "2022-12-22 00:00",
+    "end_local": "2022-12-25 00:00"
+   },
+   "cold_threshold_c": 3.4544666666666664,
+   "placebo_windows": [
+    {
+     "id": "2023_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-04 00:00"
+    },
+    {
+     "id": "2023_P2",
+     "start_local": "2023-01-07 00:00",
+     "end_local": "2023-01-10 00:00"
+    },
+    {
+     "id": "2023_P3",
+     "start_local": "2023-02-26 00:00",
+     "end_local": "2023-03-01 00:00"
+    }
+   ],
+   "rows": 67200,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2024,
+   "event": {
+    "name": "event_2024_ercot",
+    "start_local": "2024-01-14 00:00",
+    "end_local": "2024-01-18 00:00"
+   },
+   "cold_threshold_c": 3.4710000000000005,
+   "placebo_windows": [
+    {
+     "id": "2024_P1",
+     "start_local": "2023-12-01 00:00",
+     "end_local": "2023-12-05 00:00"
+    },
+    {
+     "id": "2024_P2",
+     "start_local": "2024-01-24 00:00",
+     "end_local": "2024-01-28 00:00"
+    },
+    {
+     "id": "2024_P3",
+     "start_local": "2024-02-26 00:00",
+     "end_local": "2024-03-01 00:00"
+    }
+   ],
+   "rows": 75984,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2025,
+   "event": {
+    "name": "event_2025_ercot",
+    "start_local": "2025-02-19 00:00",
+    "end_local": "2025-02-21 00:00"
+   },
+   "cold_threshold_c": 3.5121111111111114,
+   "placebo_windows": [
+    {
+     "id": "2025_P1",
+     "start_local": "2024-12-01 00:00",
+     "end_local": "2024-12-03 00:00"
+    },
+    {
+     "id": "2025_P2",
+     "start_local": "2025-01-02 00:00",
+     "end_local": "2025-01-04 00:00"
+    },
+    {
+     "id": "2025_P3",
+     "start_local": "2025-02-27 00:00",
+     "end_local": "2025-03-01 00:00"
+    }
+   ],
+   "rows": 84744,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "ercot",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_ercot",
+    "start_local": "2026-01-24 00:00",
+    "end_local": "2026-01-28 00:00"
+   },
+   "cold_threshold_c": 3.287000000000001,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-07 00:00",
+     "end_local": "2025-12-11 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-10 00:00",
+     "end_local": "2026-01-14 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-25 00:00",
+     "end_local": "2026-03-01 00:00"
+    }
+   ],
+   "rows": 93504,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_spp",
+    "start_local": "2017-12-30 00:00",
+    "end_local": "2018-01-04 00:00"
+   },
+   "cold_threshold_c": -3.148833333333334,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-06 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2017-12-16 00:00",
+     "end_local": "2017-12-21 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-24 00:00",
+     "end_local": "2018-03-01 00:00"
+    }
+   ],
+   "rows": 23376,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2019,
+   "event": {
+    "name": "event_2019_spp",
+    "start_local": "2019-02-07 00:00",
+    "end_local": "2019-02-09 00:00"
+   },
+   "cold_threshold_c": -5.5445,
+   "placebo_windows": [
+    {
+     "id": "2019_P1",
+     "start_local": "2018-12-01 00:00",
+     "end_local": "2018-12-03 00:00"
+    },
+    {
+     "id": "2019_P2",
+     "start_local": "2019-01-06 00:00",
+     "end_local": "2019-01-08 00:00"
+    },
+    {
+     "id": "2019_P3",
+     "start_local": "2019-02-25 00:00",
+     "end_local": "2019-02-27 00:00"
+    }
+   ],
+   "rows": 32136,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2021,
+   "event": {
+    "name": "event_2021_spp",
+    "start_local": "2021-02-07 00:00",
+    "end_local": "2021-02-19 00:00"
+   },
+   "cold_threshold_c": -5.288777777777778,
+   "placebo_windows": [
+    {
+     "id": "2021_P1",
+     "start_local": "2020-12-01 00:00",
+     "end_local": "2020-12-13 00:00"
+    },
+    {
+     "id": "2021_P2",
+     "start_local": "2021-01-09 00:00",
+     "end_local": "2021-01-21 00:00"
+    },
+    {
+     "id": "2021_P3",
+     "start_local": "2021-01-25 00:00",
+     "end_local": "2021-02-06 00:00"
+    }
+   ],
+   "rows": 49680,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2022,
+   "event": {
+    "name": "event_2022_spp",
+    "start_local": "2022-01-01 00:00",
+    "end_local": "2022-01-03 00:00"
+   },
+   "cold_threshold_c": -5.673,
+   "placebo_windows": [
+    {
+     "id": "2022_P1",
+     "start_local": "2021-12-01 00:00",
+     "end_local": "2021-12-03 00:00"
+    },
+    {
+     "id": "2022_P2",
+     "start_local": "2021-12-30 00:00",
+     "end_local": "2022-01-01 00:00"
+    },
+    {
+     "id": "2022_P3",
+     "start_local": "2022-02-27 00:00",
+     "end_local": "2022-03-01 00:00"
+    }
+   ],
+   "rows": 58440,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2023,
+   "event": {
+    "name": "event_2023_spp",
+    "start_local": "2022-12-22 00:00",
+    "end_local": "2022-12-25 00:00"
+   },
+   "cold_threshold_c": -6.019666666666667,
+   "placebo_windows": [
+    {
+     "id": "2023_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-04 00:00"
+    },
+    {
+     "id": "2023_P2",
+     "start_local": "2023-01-10 00:00",
+     "end_local": "2023-01-13 00:00"
+    },
+    {
+     "id": "2023_P3",
+     "start_local": "2023-02-26 00:00",
+     "end_local": "2023-03-01 00:00"
+    }
+   ],
+   "rows": 67200,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2024,
+   "event": {
+    "name": "event_2024_spp",
+    "start_local": "2024-01-12 00:00",
+    "end_local": "2024-01-18 00:00"
+   },
+   "cold_threshold_c": -5.923666666666666,
+   "placebo_windows": [
+    {
+     "id": "2024_P1",
+     "start_local": "2023-12-01 00:00",
+     "end_local": "2023-12-07 00:00"
+    },
+    {
+     "id": "2024_P2",
+     "start_local": "2024-01-01 00:00",
+     "end_local": "2024-01-07 00:00"
+    },
+    {
+     "id": "2024_P3",
+     "start_local": "2024-02-22 00:00",
+     "end_local": "2024-02-28 00:00"
+    }
+   ],
+   "rows": 75984,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2025,
+   "event": {
+    "name": "event_2025_spp",
+    "start_local": "2025-02-18 00:00",
+    "end_local": "2025-02-22 00:00"
+   },
+   "cold_threshold_c": -5.940222222222222,
+   "placebo_windows": [
+    {
+     "id": "2025_P1",
+     "start_local": "2024-12-01 00:00",
+     "end_local": "2024-12-05 00:00"
+    },
+    {
+     "id": "2025_P2",
+     "start_local": "2024-12-24 00:00",
+     "end_local": "2024-12-28 00:00"
+    },
+    {
+     "id": "2025_P3",
+     "start_local": "2025-02-25 00:00",
+     "end_local": "2025-03-01 00:00"
+    }
+   ],
+   "rows": 84744,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "spp",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_spp",
+    "start_local": "2026-01-23 00:00",
+    "end_local": "2026-01-27 00:00"
+   },
+   "cold_threshold_c": -6.227333333333333,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-01 00:00",
+     "end_local": "2025-12-05 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-06 00:00",
+     "end_local": "2026-01-10 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-25 00:00",
+     "end_local": "2026-03-01 00:00"
+    }
+   ],
+   "rows": 93504,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "nyiso",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_nyiso",
+    "start_local": "2018-01-04 00:00",
+    "end_local": "2018-01-08 00:00"
+   },
+   "cold_threshold_c": -8.512777777777778,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-05 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2017-12-22 00:00",
+     "end_local": "2017-12-26 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-24 00:00",
+     "end_local": "2018-02-28 00:00"
+    }
+   ],
+   "rows": 23376,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "nyiso",
+   "era": 2019,
+   "event": {
+    "name": "event_2019_nyiso",
+    "start_local": "2019-01-30 00:00",
+    "end_local": "2019-02-02 00:00"
+   },
+   "cold_threshold_c": -10.030833333333334,
+   "placebo_windows": [
+    {
+     "id": "2019_P1",
+     "start_local": "2018-12-01 00:00",
+     "end_local": "2018-12-04 00:00"
+    },
+    {
+     "id": "2019_P2",
+     "start_local": "2018-12-30 00:00",
+     "end_local": "2019-01-02 00:00"
+    },
+    {
+     "id": "2019_P3",
+     "start_local": "2019-02-24 00:00",
+     "end_local": "2019-02-27 00:00"
+    }
+   ],
+   "rows": 32136,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "nyiso",
+   "era": 2023,
+   "event": {
+    "name": "event_2023_nyiso",
+    "start_local": "2023-02-03 00:00",
+    "end_local": "2023-02-05 00:00"
+   },
+   "cold_threshold_c": -10.102777777777778,
+   "placebo_windows": [
+    {
+     "id": "2023_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-03 00:00"
+    },
+    {
+     "id": "2023_P2",
+     "start_local": "2023-01-14 00:00",
+     "end_local": "2023-01-16 00:00"
+    },
+    {
+     "id": "2023_P3",
+     "start_local": "2023-02-26 00:00",
+     "end_local": "2023-02-28 00:00"
+    }
+   ],
+   "rows": 67200,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "nyiso",
+   "era": 2025,
+   "event": {
+    "name": "event_2025_nyiso",
+    "start_local": "2025-01-20 00:00",
+    "end_local": "2025-01-24 00:00"
+   },
+   "cold_threshold_c": -9.567777777777778,
+   "placebo_windows": [
+    {
+     "id": "2025_P1",
+     "start_local": "2024-12-01 00:00",
+     "end_local": "2024-12-05 00:00"
+    },
+    {
+     "id": "2025_P2",
+     "start_local": "2025-01-10 00:00",
+     "end_local": "2025-01-14 00:00"
+    },
+    {
+     "id": "2025_P3",
+     "start_local": "2025-02-24 00:00",
+     "end_local": "2025-02-28 00:00"
+    }
+   ],
+   "rows": 84744,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "nyiso",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_nyiso",
+    "start_local": "2026-01-23 00:00",
+    "end_local": "2026-01-29 00:00"
+   },
+   "cold_threshold_c": -9.7364,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-17 00:00",
+     "end_local": "2025-12-23 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-06 00:00",
+     "end_local": "2026-01-12 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-22 00:00",
+     "end_local": "2026-02-28 00:00"
+    }
+   ],
+   "rows": 93504,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "isone",
+   "era": 2018,
+   "event": {
+    "name": "event_2018_isone",
+    "start_local": "2018-01-05 00:00",
+    "end_local": "2018-01-09 00:00"
+   },
+   "cold_threshold_c": -6.8445,
+   "placebo_windows": [
+    {
+     "id": "2018_P1",
+     "start_local": "2017-12-01 00:00",
+     "end_local": "2017-12-05 00:00"
+    },
+    {
+     "id": "2018_P2",
+     "start_local": "2018-01-19 00:00",
+     "end_local": "2018-01-23 00:00"
+    },
+    {
+     "id": "2018_P3",
+     "start_local": "2018-02-24 00:00",
+     "end_local": "2018-02-28 00:00"
+    }
+   ],
+   "rows": 23376,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "isone",
+   "era": 2019,
+   "event": {
+    "name": "event_2019_isone",
+    "start_local": "2019-01-30 00:00",
+    "end_local": "2019-02-02 00:00"
+   },
+   "cold_threshold_c": -8.447888888888889,
+   "placebo_windows": [
+    {
+     "id": "2019_P1",
+     "start_local": "2018-12-01 00:00",
+     "end_local": "2018-12-04 00:00"
+    },
+    {
+     "id": "2019_P2",
+     "start_local": "2018-12-30 00:00",
+     "end_local": "2019-01-02 00:00"
+    },
+    {
+     "id": "2019_P3",
+     "start_local": "2019-02-23 00:00",
+     "end_local": "2019-02-26 00:00"
+    }
+   ],
+   "rows": 32136,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "isone",
+   "era": 2022,
+   "event": {
+    "name": "event_2022_isone",
+    "start_local": "2022-01-14 00:00",
+    "end_local": "2022-01-17 00:00"
+   },
+   "cold_threshold_c": -8.016766666666665,
+   "placebo_windows": [
+    {
+     "id": "2022_P1",
+     "start_local": "2021-12-01 00:00",
+     "end_local": "2021-12-04 00:00"
+    },
+    {
+     "id": "2022_P2",
+     "start_local": "2021-12-23 00:00",
+     "end_local": "2021-12-26 00:00"
+    },
+    {
+     "id": "2022_P3",
+     "start_local": "2022-02-23 00:00",
+     "end_local": "2022-02-26 00:00"
+    }
+   ],
+   "rows": 58440,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "isone",
+   "era": 2023,
+   "event": {
+    "name": "event_2023_isone",
+    "start_local": "2023-02-03 00:00",
+    "end_local": "2023-02-06 00:00"
+   },
+   "cold_threshold_c": -8.248,
+   "placebo_windows": [
+    {
+     "id": "2023_P1",
+     "start_local": "2022-12-01 00:00",
+     "end_local": "2022-12-04 00:00"
+    },
+    {
+     "id": "2023_P2",
+     "start_local": "2023-01-11 00:00",
+     "end_local": "2023-01-14 00:00"
+    },
+    {
+     "id": "2023_P3",
+     "start_local": "2023-02-21 00:00",
+     "end_local": "2023-02-24 00:00"
+    }
+   ],
+   "rows": 67200,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  },
+  {
+   "system": "isone",
+   "era": 2026,
+   "event": {
+    "name": "event_2026_isone",
+    "start_local": "2026-01-23 00:00",
+    "end_local": "2026-01-26 00:00"
+   },
+   "cold_threshold_c": -7.908111111111111,
+   "placebo_windows": [
+    {
+     "id": "2026_P1",
+     "start_local": "2025-12-01 00:00",
+     "end_local": "2025-12-04 00:00"
+    },
+    {
+     "id": "2026_P2",
+     "start_local": "2026-01-10 00:00",
+     "end_local": "2026-01-13 00:00"
+    },
+    {
+     "id": "2026_P3",
+     "start_local": "2026-02-22 00:00",
+     "end_local": "2026-02-25 00:00"
+    }
+   ],
+   "rows": 93504,
+   "load_withheld_rows": 0,
+   "load_withheld_reason": null
+  }
+ ]
+}
