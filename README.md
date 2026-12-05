@@ -37,14 +37,16 @@ of them.
 1. **L2 (linear-leaf LightGBM) gives near-constant quantiles.** `fit_predict_L2` in
    `code/learners.py` (LightGBM with `linear_tree=True` and the `quantile` objective, parameters
    in `L2_PARAMS`) predicts almost the same value for every hour. Re-running the cheap v1 cell
-   `code/job_fit.py --era 2022 --horizon HDA --learner L2` reproduces the committed
-   `code/results/frag_2022_HDA_L2.csv` byte for byte; in that run the median prediction ranges
+   `code/job_fit.py --era 2022 --horizon HDA --learner L2` with lightgbm 4.7.0 reproduces the
+   committed `code/results/frag_2022_HDA_L2.csv` byte for byte; in that run the median prediction ranges
    only from about 84,876 to 84,905 MW over all feature-valid hours of the era, while load ranges
    from about 58,500 to 149,600 MW. Consistent with this, the v1 L2 rows are identical for the
    day-ahead and one-hour horizons (`code/RESULTS_RUN1.md`, J1 table), and in version 2.0.0 the
-   L2 90% interval width is about 53,640 MW in every scope of `a9_pjm_2022_L2_gefs.csv`, C1
-   event coverage equals C0 event coverage for all 13 L2 events, and the ERA5 and GEFS L2
-   summaries are almost identical (`six_systems_v2/final_data/a9_L23_summary.csv`). The cause has not been diagnosed. Results
+   L2 90% interval width is about 53,640 MW for scopes C0, C0x, C1, C3, C4 and C6 of
+   `six_systems_v2/results/a9_mac/a9_pjm_2022_L2_gefs.csv` (C2a, C2b and C7 widen it, up to
+   about 63,183 MW), C1 event coverage equals C0 event coverage for all 13 L2 events, and the
+   ERA5 and GEFS L2 summaries are almost identical
+   (`six_systems_v2/final_data/a9_L23_summary.csv`). The cause has not been diagnosed. Results
    attributed to L2 (in v1, for example the J1 "same-direction replication by L2 or L3", and the
    L2 rows of the v2 learner comparison) should not be read as an independent replication by a
    second forecaster.
@@ -67,12 +69,16 @@ of them.
    results first appear in the same commit (74d631c, release v1.0.0), and the protocol has no
    external timestamp. An earlier 2014 forecasting run, whose reproduction the protocol lists
    as part of its evidence base, had already shown the event-window coverage drop before the
-   freeze (the regenerated forecasts in `data/regen/README.md` give vortex-window 90% coverage
-   68.1% against 86.3% for the full year). The A2-A4 plans were also first published together
+   freeze. The original prediction file of that run does not survive; the regeneration in
+   `data/regen/README.md`, which stands in for it, gives vortex-window 90% coverage 68.1%
+   against 86.3% for the full year. The A2-A4 plans were also first published together
    with their results (v1.1.0, abf8011), and the A12-A14 plans together with their results
    (v2.0.0, d8c4c20). Only the plans of A5 (pull request #3), A6-A8 (#5, with the A6
    populations in #6), A9 (#9) and A10-A11 (#10) were merged on GitHub before the pull requests
-   that contain their results, so only these are verifiably prior to their results.
+   that contain their results. That shows these plans were published before their results
+   were published; it does not show that no result had been computed before the plan was
+   written. The gaps between plan and result merges are short, and none of the plans has an
+   external timestamp.
 
 ## Layout of version 2.0.0 (`six_systems_v2/`)
 
