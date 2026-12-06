@@ -29,6 +29,57 @@ any event, and that the direction of the leave-one-event-out bias depends on the
 an earlier design and from a normaliser error and a mis-coded frontier condition that were later
 corrected. They are kept below and in the earlier releases for the record only.
 
+## Known issues
+
+These limit how some results should be read. No committed result file has been changed because
+of them.
+
+1. **L2 (linear-leaf LightGBM) gives near-constant quantiles.** `fit_predict_L2` in
+   `code/learners.py` (LightGBM with `linear_tree=True` and the `quantile` objective, parameters
+   in `L2_PARAMS`) predicts almost the same value for every hour. Re-running the cheap v1 cell
+   `code/job_fit.py --era 2022 --horizon HDA --learner L2` with lightgbm 4.7.0 reproduces the
+   committed `code/results/frag_2022_HDA_L2.csv` byte for byte; in that run the median prediction ranges
+   only from about 84,876 to 84,905 MW over all feature-valid hours of the era, while load ranges
+   from about 58,500 to 149,600 MW. Consistent with this, the v1 L2 rows are identical for the
+   day-ahead and one-hour horizons (`code/RESULTS_RUN1.md`, J1 table), and in version 2.0.0 the
+   L2 90% interval width is about 53,640 MW for scopes C0, C0x, C1, C3, C4 and C6 of
+   `six_systems_v2/results/a9_mac/a9_pjm_2022_L2_gefs.csv` (C2a, C2b and C7 widen it, up to
+   about 63,183 MW), C1 event coverage equals C0 event coverage for all 13 L2 events, and the
+   ERA5 and GEFS L2 summaries are almost identical
+   (`six_systems_v2/final_data/a9_L23_summary.csv`). The cause has not been diagnosed. Results
+   attributed to L2 (in v1, for example the J1 "same-direction replication by L2 or L3", and the
+   L2 rows of the v2 learner comparison) should not be read as an independent replication by a
+   second forecaster.
+2. **Short event windows give wide ranges.** The 2014 event has 72 valid hours and Elliott 96
+   (`code/RESULTS_RUN1.md`, Populations). The 24-hour block-bootstrap ranges reported there for
+   day-ahead L1 are correspondingly wide: uncalibrated cov90 0.125 with range 0.000-0.333 for
+   2014 and 0.458 with range 0.104-0.792 for Elliott; C1 0.222 (0.000-0.528) and 0.562
+   (0.146-0.938). Single-event coverages in v1 should be read with these ranges in mind.
+3. **v1 day-ahead calibration uses labels after issuance.** In v1, features for the day-ahead
+   arm are masked to the 10:00 issuance on the previous day (`code/features.py`,
+   `_issuance_positions` and `build_masked_features`), but the event calibration set adds all
+   evaluation hours strictly before the event start (`Job.cal_idx` in `code/job_fit.py`, called
+   with the event start as cut-off in `Job.run`). Events start at 00:00, so for the first event
+   day the calibration set includes the loads of 08:00-23:00 on the previous day, which the
+   feature mask treats as not yet available at issuance. In addition, the v1 "day-ahead" arm
+   uses observed ERA5 temperatures at the target hour, i.e. perfect-foresight weather; the
+   frozen protocol states this (`preregistration/FREEZE_PROTOCOL.md`, §4), and amendments A3
+   and A8 test forecast weather.
+4. **What is verifiably pre-specified.** The v1 freeze protocol (`preregistration/`) and the v1
+   results first appear in the same commit (74d631c, release v1.0.0), and the protocol has no
+   external timestamp. An earlier 2014 forecasting run, whose reproduction the protocol lists
+   as part of its evidence base, had already shown the event-window coverage drop before the
+   freeze. The original prediction file of that run does not survive; the regeneration in
+   `data/regen/README.md`, which stands in for it, gives vortex-window 90% coverage 68.1%
+   against 86.3% for the full year. The A2-A4 plans were also first published together
+   with their results (v1.1.0, abf8011), and the A12-A14 plans together with their results
+   (v2.0.0, d8c4c20). Only the plans of A5 (pull request #3), A6-A8 (#5, with the A6
+   populations in #6), A9 (#9) and A10-A11 (#10) were merged on GitHub before the pull requests
+   that contain their results. That shows these plans were published before their results
+   were published; it does not show that no result had been computed before the plan was
+   written. The gaps between plan and result merges are short, and none of the plans has an
+   external timestamp.
+
 ## Layout of version 2.0.0 (`six_systems_v2/`)
 
 | Folder | Content |
@@ -80,9 +131,12 @@ The design, event definitions, data splits, calibrator formulas and judgements w
 writing before the primary results were computed (`preregistration/`). These files have no external
 timestamp, so we describe the protocol as pre-specified rather than registered.
 
-![Headline figure](figures/fig_headline.png)
+![Headline figure of version 1.2 (superseded)](figures/fig_headline.png)
 
-## Headline findings
+*Figure and findings in this section belong to versions 1.0-1.2 and are superseded by
+version 2.0.0 (see "Main results" above).*
+
+## Headline findings of versions 1.0-1.2 (superseded)
 
 - **Collapse.** Uncalibrated 90% intervals cover far fewer hours inside the events than over the
   full evaluation periods. Day-ahead quantile boosting: PJM 0.125 / 0.439 / 0.458 against
@@ -164,7 +218,10 @@ demand vs PJM metered load), are in `DATA_SOURCES.md`.
 ## Citation
 
 If you use this benchmark, please cite the software using `CITATION.cff`
-in this repository. Archived releases are deposited on Zenodo (concept DOI 10.5281/zenodo.24010849).
+in this repository. Archived releases are deposited on Zenodo under the concept DOI
+10.5281/zenodo.24010849, which is also the DOI given in `CITATION.cff` for version 2.0.0. A
+concept DOI refers to all versions and resolves to the latest one; the version-specific DOI of
+release 2.0.0 is not recorded in this repository.
 
 ## License
 
