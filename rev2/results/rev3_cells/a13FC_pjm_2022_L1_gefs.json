@@ -1,0 +1,21 @@
+{
+ "system": "pjm",
+ "era": "2022",
+ "learner": "L1",
+ "weather": "gefs",
+ "winters": [],
+ "n_train": 65041,
+ "c7_fallbacks": 0,
+ "seconds": 305,
+ "log": [
+  "final fit 56s; winters=[2016, 2017, 2018, 2019, 2020, 2021, 2022]",
+  "forward-chaining: kept winters [2017, 2018, 2019, 2020, 2021, 2022] of [2016, 2017, 2018, 2019, 2020, 2021, 2022]",
+  "cross-fit done 284s",
+  "ACI alpha=0.2: applied updates=2120, final alpha_t=0.2460",
+  "ACI alpha=0.1: applied updates=2120, final alpha_t=0.1660",
+  "ACI alpha=0.05: applied updates=2120, final alpha_t=0.0941",
+  "ACI alpha=0.02: applied updates=2120, final alpha_t=0.0390",
+  "C4 sigma0=2599.3 MW; gammas={0.2: (0.0, 0.0), 0.1: (0.0, 0.0), 0.05: (0.0, 0.0), 0.02: (0.4, 0.05)}",
+  "C6 bandwidths={0.2: 8.0, 0.1: 2.0, 0.05: 1.0, 0.02: 1.0}"
+ ]
+}

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this benchmark, please cite it as below."
 type: software
 title: "Calibrated for the Winter, Not for the Cold Snap: code and data for a chronological benchmark of 38 extreme-cold events in six U.S. power systems"
-version: 2.0.0
-date-released: 2026-11-24
+version: 2.1.0
+date-released: 2026-12-08
 authors:
   - family-names: Goehner
     given-names: Dresden
@@ -19,7 +19,7 @@ abstract: >-
   calibrated on earlier winters, remain calibrated in the next extreme-cold
   event. 38 weather-defined events in PJM, MISO, ERCOT, SPP, NYISO and ISO-NE
   (2014-2026); two base forecasts (gradient-boosting quantile forecaster and
-  the operators' EIA-930 day-ahead forecasts). Version 2.0.0 supersedes
+  the operators' EIA-930 day-ahead forecasts), with the ColdSnap-38 benchmark. Version 2.1.0 adds the benchmark and later analyses to 2.0.0; it supersedes
   versions 1.0-1.2.
 keywords:
   - probabilistic load forecasting

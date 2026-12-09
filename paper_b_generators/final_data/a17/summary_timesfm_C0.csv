@@ -1,0 +1,2 @@
+method,cells,event_cov,event_cov_large_gap,n_large_gap,winter_cov,width_ratio,placebo_cov,upper_exc,in_band,repaired,repaired_large_gap,skipped_no_load,not_submitted
+timesfm_C0,38,0.44075165818586864,0.4027181755442625,23,0.7297549854923975,1.1342695323629446,0.7590929660008608,0.5390009904812537,0,0,0,,

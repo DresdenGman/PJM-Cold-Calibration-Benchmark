@@ -1,0 +1,21 @@
+{
+ "system": "miso",
+ "era": "2024",
+ "learner": "L1",
+ "weather": "gefs",
+ "winters": [],
+ "n_train": 73800,
+ "c7_fallbacks": 0,
+ "seconds": 332,
+ "log": [
+  "final fit 60s; winters=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]",
+  "forward-chaining: kept winters [2017, 2018, 2019, 2020, 2021, 2022, 2023] of [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]",
+  "cross-fit done 307s",
+  "ACI alpha=0.2: applied updates=2144, final alpha_t=0.1556",
+  "ACI alpha=0.1: applied updates=2144, final alpha_t=0.0868",
+  "ACI alpha=0.05: applied updates=2144, final alpha_t=0.0484",
+  "ACI alpha=0.02: applied updates=2144, final alpha_t=0.0168",
+  "C4 sigma0=1712.7 MW; gammas={0.2: (0.02, 0.0), 0.1: (0.0, 0.05), 0.05: (0.0, 0.4), 0.02: (0.0, 0.0)}",
+  "C6 bandwidths={0.2: 8.0, 0.1: 8.0, 0.05: 8.0, 0.02: 4.0}"
+ ]
+}

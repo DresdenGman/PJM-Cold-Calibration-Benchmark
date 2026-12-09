@@ -1,0 +1,21 @@
+{
+ "system": "ercot",
+ "era": "2018",
+ "learner": "L1",
+ "weather": "gefs",
+ "winters": [],
+ "n_train": 21216,
+ "c7_fallbacks": 0,
+ "seconds": 63,
+ "log": [
+  "final fit 32s; winters=[2016, 2017]",
+  "forward-chaining: kept winters [2017] of [2016, 2017]",
+  "cross-fit done 58s",
+  "ACI alpha=0.2: applied updates=2120, final alpha_t=0.0640",
+  "ACI alpha=0.1: applied updates=2120, final alpha_t=0.0218",
+  "ACI alpha=0.05: applied updates=2120, final alpha_t=0.0115",
+  "ACI alpha=0.02: applied updates=2120, final alpha_t=0.0056",
+  "C4 sigma0=1158.5 MW; gammas={0.2: (0.4, 0.0), 0.1: (0.4, 0.0), 0.05: (0.4, 0.0), 0.02: (0.4, 0.0)}",
+  "C6 bandwidths={0.2: 1.0, 0.1: 1.0, 0.05: 2.0, 0.02: 2.0}"
+ ]
+}

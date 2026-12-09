@@ -57,6 +57,15 @@ else:
     else:
         P_raw[:] = fit_predict(train, np.arange(len(df)))  # final model, all rows
     log = [f"final fit {time.time()-t0:.0f}s; winters={winters}"]
+    if DESIGN == "FC":                                     # v18 revision: forward-chaining (expanding window)
+        tloc = df["ts_local"].values; kept = []
+        for w in winters:                                  # each earlier winter predicted from strictly earlier training hours only
+            hold = (df["winter"].values == w) & train
+            before = train & (tloc < tloc[hold].min())
+            if before.sum() < 365 * 24 * 0.9:              # under ~one year of earlier data: winter dropped from D_cal
+                P_raw[hold] = np.nan; continue
+            P_raw[hold] = fit_predict(before, np.where(hold)[0]); kept.append(w)
+        log.append(f"forward-chaining: kept winters {kept} of {winters}"); winters = []
     for w in winters:                                      # leave-one-winter-out cross-fitting
         hold = (df["winter"].values == w) & train
         P_raw[hold] = fit_predict(train & ~hold, np.where(hold)[0])
@@ -68,8 +77,8 @@ job = JobA9(era, "HDA", learner, df, P_raw, grid, log.append)
 rows, _ = job.run()
 rows.insert(0, "system", system); rows.insert(1, "weather", weather)
 tag = "a10" if os.environ.get("A10") else (f"a13{DESIGN}" if DESIGN else "a9")
-rows.to_csv(os.path.join(A.HERE, "results", f"{tag}_{system}_{era}_{learner}_{weather}.csv"), index=False)
+rows.to_csv(os.path.join(A.HERE, os.environ.get("RES_DIR", "results"), f"{tag}_{system}_{era}_{learner}_{weather}.csv"), index=False)
 meta = dict(system=system, era=era, learner=learner, weather=weather, winters=winters, n_train=int(train.sum()),
             c7_fallbacks=F7.FALLBACKS["C7"], seconds=round(time.time() - t0), log=log)
-json.dump(meta, open(os.path.join(A.HERE, "results", f"{tag}_{system}_{era}_{learner}_{weather}.json"), "w"), indent=1)
+json.dump(meta, open(os.path.join(A.HERE, os.environ.get("RES_DIR", "results"), f"{tag}_{system}_{era}_{learner}_{weather}.json"), "w"), indent=1)
 print(json.dumps({k: v for k, v in meta.items() if k != "log"}), flush=True)

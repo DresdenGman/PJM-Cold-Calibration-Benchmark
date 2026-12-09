@@ -13,6 +13,8 @@ OUT = f"{W}/final_data/rev2"; os.makedirs(OUT, exist_ok=True)
 SUBS = {"L1": f"{W}/benchmark/work_subs/C1.csv.gz", "L1+C10": f"{W}/benchmark/work_subs/C10.csv.gz",
         "Chronos-Bolt": f"{W}/a17/submissions/chronos_C1.csv.gz", "TimesFM 2.5": f"{W}/a17/submissions/timesfm_C1.csv.gz",
         "QNN": f"{W}/a17/submissions/qnn_C1.csv.gz"}
+for _m, _l in [("chronos2", "Chronos-2+W"), ("timesfmx", "TimesFM 2.5+W")]:     # A18 (added after A18 was run)
+    if os.path.exists(f"{W}/a18/submissions/{_m}_C1.csv.gz"): SUBS[_l] = f"{W}/a18/submissions/{_m}_C1.csv.gz"
 TBINS = [(-np.inf, 0.0, "below training minimum"), (0.0, 0.001, "0-0.1%"), (0.001, 0.01, "0.1-1%"), (0.01, 0.05, "1-5%"),
          (0.05, 0.25, "5-25%"), (0.25, 1.01, "above 25%")]
 rows, ev = [], []

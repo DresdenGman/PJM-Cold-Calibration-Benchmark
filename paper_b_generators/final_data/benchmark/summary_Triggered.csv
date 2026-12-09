@@ -1,0 +1,2 @@
+method,cells,event_cov,event_cov_large_gap,n_large_gap,winter_cov,width_ratio,placebo_cov,upper_exc,in_band,repaired,repaired_large_gap,is_event,is_event_large_gap,is_winter,pin95_event,pin95_winter,skipped_no_load,not_submitted
+Triggered,32,0.8310559087902838,0.751732076403129,19,0.8575670657423873,1.0992372507520347,0.8859999423801508,0.1451810703763829,9,5,1,18.004855356111474,22.107278363664946,9.240889936407033,0.47751621001130584,0.22252093216431276,,pjm_2014;miso_2018;ercot_2018;spp_2018;nyiso_2018;isone_2018

@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 55411.23it/s]
+pjm_2014 412 forecasts 12s
+pjm_2018 271 forecasts 17s
+pjm_2019 361 forecasts 24s
+pjm_2022 722 forecasts 38s
+pjm_2024 813 forecasts 54s
+pjm_2025 903 forecasts 72s
+pjm_2026 993 forecasts 92s
+miso_2018 271 forecasts 97s
+miso_2019 361 forecasts 104s
+miso_2022 722 forecasts 119s
+miso_2024 813 forecasts 136s
+miso_2025 903 forecasts 157s
+miso_2026 993 forecasts 201s
+ercot_2018 271 forecasts 207s
+ercot_2021 542 forecasts 221s
+ercot_2022 632 forecasts 240s
+ercot_2023 722 forecasts 259s
+ercot_2024 813 forecasts 279s
+ercot_2025 903 forecasts 319s
+ercot_2026 993 forecasts 343s
+spp_2018 271 forecasts 349s
+spp_2019 361 forecasts 358s
+spp_2021 542 forecasts 374s
+spp_2022 632 forecasts 390s
+spp_2023 722 forecasts 411s
+spp_2024 813 forecasts 433s
+spp_2025 903 forecasts 486s
+spp_2026 993 forecasts 507s
+nyiso_2018 271 forecasts 513s
+nyiso_2019 361 forecasts 521s
+nyiso_2023 722 forecasts 538s
+nyiso_2025 903 forecasts 563s
+nyiso_2026 993 forecasts 592s
+isone_2018 271 forecasts 612s
+isone_2019 361 forecasts 623s
+isone_2022 632 forecasts 640s
+isone_2023 722 forecasts 659s
+isone_2026 993 forecasts 683s
+leak check: latest context hour relative to cutoff (h): 0.0
+{"model": "amazon/chronos-2", "covariates": [], "forecasts": 24880, "seconds": 684, "device": "mps"}

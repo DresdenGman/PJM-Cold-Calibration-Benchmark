@@ -21,7 +21,10 @@ C11), restores nominal coverage in at most a handful of events. See `leaderboard
 
 `era` is the January year of the evaluation winter (1 December to end of February). Quantiles are blank on
 `fit` rows (in-sample). The base forecast is the paper's gradient-boosted quantile model (L1) driven by
-archived GEFS forecasts; you may replace it with your own model trained on `fit` rows.
+archived GEFS forecasts; you may replace it with your own model. A model trained on `fit` rows only keeps its
+`cal`-row predictions out of sample, but it never sees a winter hour. L1 itself is fitted on `fit` and `cal`
+rows, and its `cal`-row quantiles are leave-one-winter-out cross-fitted (each earlier winter predicted by a
+model refitted without it); do the same if your model should learn from earlier winters.
 
 ## Task
 

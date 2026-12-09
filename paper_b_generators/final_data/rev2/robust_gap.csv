@@ -1,0 +1,11 @@
+,0
+gap_all,20.27880549305571
+loo_min,17.78532820107271
+loo_max,22.522740287372443
+loo_min_dropped,Dec 2022
+loo_max_dropped,Jan 2026
+cluster_weighted,24.28756450919796
+n_clusters_pos,15
+n_clusters,15
+median_event_gap,17.189522579057464
+share_events_pos,0.7631578947368421

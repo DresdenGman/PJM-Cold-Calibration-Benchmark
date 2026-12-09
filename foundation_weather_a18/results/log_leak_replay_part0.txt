@@ -1,0 +1,6 @@
+pjm_2014 412 contexts
+pjm_2018 271 contexts
+pjm_2019 361 contexts
+pjm_2022 722 contexts
+pjm_2024 813 contexts
+contexts 2579 ; leak check: latest context hour relative to cutoff (h): 0.0

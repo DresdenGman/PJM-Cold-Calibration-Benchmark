@@ -1,0 +1,21 @@
+{
+ "system": "isone",
+ "era": "2022",
+ "learner": "L1",
+ "weather": "gefs",
+ "winters": [],
+ "n_train": 56281,
+ "c7_fallbacks": 0,
+ "seconds": 232,
+ "log": [
+  "final fit 47s; winters=[2016, 2017, 2018, 2019, 2020, 2021]",
+  "forward-chaining: kept winters [2017, 2018, 2019, 2020, 2021] of [2016, 2017, 2018, 2019, 2020, 2021]",
+  "cross-fit done 218s",
+  "ACI alpha=0.2: applied updates=2120, final alpha_t=0.1180",
+  "ACI alpha=0.1: applied updates=2120, final alpha_t=0.0420",
+  "ACI alpha=0.05: applied updates=2120, final alpha_t=0.0174",
+  "ACI alpha=0.02: applied updates=2120, final alpha_t=0.0027",
+  "C4 sigma0=392.0 MW; gammas={0.2: (0.05, 0.4), 0.1: (0.4, 0.0), 0.05: (0.4, 0.0), 0.02: (0.4, 0.4)}",
+  "C6 bandwidths={0.2: 1.0, 0.1: 1.0, 0.05: 2.0, 0.02: 4.0}"
+ ]
+}

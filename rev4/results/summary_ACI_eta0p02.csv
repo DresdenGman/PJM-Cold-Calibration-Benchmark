@@ -1,0 +1,2 @@
+method,cells,event_cov,event_cov_large_gap,n_large_gap,winter_cov,width_ratio,placebo_cov,upper_exc,in_band,repaired,repaired_large_gap,is_event,is_event_large_gap,is_winter,pin95_event,pin95_winter,skipped_no_load,not_submitted
+ACI_eta0p02,38,0.7688365484418117,0.6843548058221971,23,0.8629652645202391,1.1895773058026655,0.9023008647460403,0.20953599275967696,12,4,0,18.45617323012329,23.701635209202085,9.69812338136287,0.5346743361441186,0.23521448553689073,,

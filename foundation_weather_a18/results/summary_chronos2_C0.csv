@@ -1,0 +1,2 @@
+method,cells,event_cov,event_cov_large_gap,n_large_gap,winter_cov,width_ratio,placebo_cov,upper_exc,in_band,repaired,repaired_large_gap,is_event,is_event_large_gap,is_winter,pin95_event,pin95_winter,skipped_no_load,not_submitted
+chronos2_C0,38,0.736977703096124,0.6488322667670494,23,0.8459178543541729,0.8133485473668369,0.8829932048133802,0.20095622579175212,7,6,2,16.54736601109253,21.867943378814058,7.757865395628093,0.5180188384886154,0.19181535918781983,,

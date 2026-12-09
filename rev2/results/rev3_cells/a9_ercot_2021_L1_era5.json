@@ -1,0 +1,26 @@
+{
+ "system": "ercot",
+ "era": "2021",
+ "learner": "L1",
+ "weather": "era5",
+ "winters": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020
+ ],
+ "n_train": 47520,
+ "c7_fallbacks": 0,
+ "seconds": 318,
+ "log": [
+  "final fit 59s; winters=[2016, 2017, 2018, 2019, 2020]",
+  "cross-fit done 304s",
+  "ACI alpha=0.2: applied updates=1824, final alpha_t=0.1036",
+  "ACI alpha=0.1: applied updates=1824, final alpha_t=0.0058",
+  "ACI alpha=0.05: applied updates=1824, final alpha_t=0.0049",
+  "ACI alpha=0.02: applied updates=1824, final alpha_t=0.0050",
+  "C4 sigma0=1299.7 MW; gammas={0.2: (0.1, 0.4), 0.1: (0.02, 0.2), 0.05: (0.0, 0.4), 0.02: (0.02, 0.0)}",
+  "C6 bandwidths={0.2: 8.0, 0.1: 4.0, 0.05: 1.0, 0.02: 1.0}"
+ ]
+}
