@@ -23,6 +23,9 @@ forecaster (L1) and the operators' own EIA-930 day-ahead demand forecasts.
 
 All numbers in the manuscript are produced by `six_systems_v2/code/make_numbers.py` and
 `make_tables.py` from the files in `six_systems_v2/final_data/`.
+`make_numbers.py` writes the full macro set (427 macros) to `WORKDIR/paper12/v12/numbers.tex`;
+`six_systems_v2/paper_outputs/numbers.tex` holds the 256 macros the manuscript uses, and each
+matches the regenerated value.
 
 **Versions 1.0-1.2 are superseded.** Their headline claims (for example, that no calibrator repairs
 any event, and that the direction of the leave-one-event-out bias depends on the system) came from
@@ -48,7 +51,8 @@ of them.
    ERA5 and GEFS L2 summaries are almost identical
    (`six_systems_v2/final_data/a9_L23_summary.csv`). The cause has not been diagnosed. Results
    attributed to L2 (in v1, for example the J1 "same-direction replication by L2 or L3", and the
-   L2 rows of the v2 learner comparison) should not be read as an independent replication by a
+   L2 column of the v2 learner comparison (`six_systems_v2/paper_outputs/stab_learners_rows.tex`,
+   middle column)) should not be read as an independent replication by a
    second forecaster.
 2. **Short event windows give wide ranges.** The 2014 event has 72 valid hours and Elliott 96
    (`code/RESULTS_RUN1.md`, Populations). The 24-hour block-bootstrap ranges reported there for
